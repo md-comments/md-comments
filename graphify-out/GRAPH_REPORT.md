@@ -1,24 +1,24 @@
 # Graph Report - md-comments  (2026-12-05)
 
 ## Corpus Check
-- 468 files · ~1,355,771 words
+- 468 files · ~1,355,839 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 8660 nodes · 28529 edges · 412 communities (341 shown, 71 thin omitted)
+- 8678 nodes · 28547 edges · 416 communities (348 shown, 68 thin omitted)
 - Extraction: 80% EXTRACTED · 20% INFERRED · 0% AMBIGUOUS · INFERRED: 5772 edges (avg confidence: 0.64)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `8663b150`
+- Built from commit: `87f96b74`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
-- yf
+- includes
 - content.ts
 - validate.py
-- main.ts
+- i
 - CommentsOverlay
 - vscode-extension/package.json
 - obsidian-plugin/package.json
@@ -93,8 +93,8 @@
 - demo-astro/package.json
 - devDependencies
 - compilerOptions
-- s
-- markdownItPlugin.ts
+- get
+- e
 - Part I: The 14 System Invariants
 - Astro & Starlight Plugin (`@md-comments/starlight`)
 - likec4-views.js
@@ -124,7 +124,7 @@
 - Workflow: context-pack
 - W
 - mdComments.sidebarWidth
-- scale
+- push
 - architecture-site/src/components/Header.astro
 - mdComments.reactionEmojis
 - keywords
@@ -141,9 +141,9 @@
 - repository
 - CLAUDE.md
 - main-DxQ9nvZ6.js
-- TelemetryKillSwitch
+- client.ts
 - internal-DE3OytvW.js
-- push
+- add
 - Markdown Comments Test Fixture
 - test-mention-pw.mjs
 - Strict Prohibition: Never Consider or Add PAT Authentication
@@ -200,9 +200,9 @@
 - generate-allure-report.mjs
 - velite.config.ts
 - hooks-XtIdlWL4.js
-- j
+- ul
 - telemetry-proxy/package.json
-- uf
+- find
 - Autonomous Execution Sequence
 - INV-FAST-FORWARD-RETRY.md
 - INV-OAUTH-ONLY.md
@@ -212,17 +212,17 @@
 - C4 Architecture Model
 - Privacy Policy
 - compilerOptions
-- src/author.ts
+- markdownItPlugin.ts
 - Live Test Repository Playwright Automation on md-comments-test
 - Hermetic Playwright E2E Automation for Chrome Extension
 - banner
-- toString
+- xW
 - MockOtelCollector
 - Security Policy
 - Component Integration & Communication Matrix
 - Data Flow Diagrams (DFD)
 - Architectural Sequence Diagrams
-- BackgroundTelemetryManager
+- H
 - enum
 - Required Regression Suite
 - 2. Maintenance Rules
@@ -231,18 +231,18 @@
 - enumDescriptions
 - verify-architecture-docs.mjs
 - theme-adapters.ts
-- repoManager.ts
+- dom.spec.ts
 - bump-version.mjs
 - Tricentis Architecture
 - worker.ts
 - verify-packaging-compat.js
 - Part I: The 14 System Invariants
-- client.ts
-- i
+- ju
+- get
 - architecture/README.md
 - scripts
 - Cloudflare Worker Telemetry Proxy Terraform IaC
-- background.ts
+- chrome-extension/src/githubAuth.ts
 - ow
 - triage-visual-drift.mjs
 - GitHub App Installation Verification & Waiting UX
@@ -275,31 +275,31 @@
 - package-dmg.sh
 - constructor
 - CommentPollManager
-- constructor
+- size
 - ui-core.DS9ElEro.js
 - content/docs/architecture/c4-architecture.md
 - AIChat-VqYP1yar.js
 - CommentsApp
 - includes
-- H
+- l
 - embed/package.json
 - bn
-- Z
+- get
 - content/docs/architecture/data-flow-diagrams.md
 - pagefind-component-ui.js
 - a
 - INV-INPUT-VALIDATION-REPO.md
 - INV-NO-THIRD-PARTY-AUTH-PROXY.md
-- Hr
+- Search.astro_astro_type_script_index_0_lang.DX8jrZgA.js
 - content/docs/architecture/components-integration.md
-- De
+- forEach
 - INV-SAFE-DESERIALIZATION.md
 - sortCommentsNewestFirst
-- TelemetryTransport
+- update
 - size
-- push
+- slice
 - pagefind.js
-- ContentTelemetryManager
+- qd
 - es-Di-8KFnK.js
 - Obsidian Plugin Guide
 - register
@@ -307,56 +307,56 @@
 - emitMessagesChange
 - content/docs/architecture/sequence-diagrams.md
 - guides/starlight-plugin.md
-- Jr
+- fn
 - pagefind-worker.js
 - pagefind-modular-ui.js
 - hy
 - page.B1D-nYk3.js
 - ze
 - guides/safari-extension-guide.md
-- OtelTelemetryClient
+- dl
 - properties
-- includes
+- get
 - ia
 - start
 - mentionAutocomplete.js
 - 🔄 The AI-Human Documentation Loop
 - items
 - CommentsSidebarView
-- j
+- nl
 - sync-docs-to-astro.mjs
 - properties
 - Tk
 - feedAutoScroll.test.ts
 - compilerOptions
-- listen
-- curveintersects
+- hv
+- render
 - architecture-site/src/content/docs/index.md
 - properties
 - architecture-site/tsconfig.json
 - config.ts
 - chromeInlineSubmission.test.ts
 - CommentStore
-- at
+- Uv
 - docs
-- bu
+- c
 - Comment Feed Auto-Scroll on Addition
-- get
+- Kke
 - INV-FEED-AUTOSCROLL.md
 - obsidian-plugin/manifest.json
-- .serialize
-- l
+- E
+- b_
 - [1.2.2] - 2026-09-02
 - build.mjs
 - pagefind-highlight.js
 - @md-comments/embed
 - Me
 - template
-- getSnapshot
-- [1.4.6] - 2026-09-22
+- c8
+- yr
 - [1.4.8] - 2026-09-27
 - vscode-triple-click-selection.test.ts
-- plop
+- addToolResult
 - [1.4.0] - 2026-09-10
 - [1.1.0] - 2026-08-09
 - debugLog
@@ -365,7 +365,7 @@
 - [1.3.2] - 2026-09-09
 - [1.4.2] - 2026-09-11
 - [1.4.3] - 2026-09-13
-- hu
+- j
 - [1.4.4] - 2026-09-15
 - [1.4.5] - 2026-09-21
 - [1.4.7] - 2026-09-24
@@ -373,16 +373,20 @@
 - [1.1.1] - 2026-08-09
 - Part II: Architectural Decision Records (ADRs)
 - generate-architecture-assets.mjs
+- jm
 - [1.1.3] - 2026-08-23
-- [1.2.3] - 2026-09-03
+- [1.1.2] - 2026-08-17
+- [1.1.5] - 2026-08-27
+- [1.4.1] - 2026-09-10
+- eslint-plugin-security
 - __dispatch__
-- slice
+- push
 - n
 - Zero-Proxy Extension Authentication Bridge for Embedded JavaScript
 - Dw
 - [1.4.9] - 2026-12-05
 - INV-ABSOLUTE-ZERO-PROXY.md
-- oQ
+- C
 - index-BpYslV1g.js
 - Pe
 - @typescript-eslint/parser
@@ -414,23 +418,23 @@
 ## Import Cycles
 - None detected.
 
-## Communities (412 total, 71 thin omitted)
+## Communities (416 total, 68 thin omitted)
 
-### Community 0 - "yf"
-Cohesion: 0.08
-Nodes (51): Va(), xu(), Aue(), bo(), bu(), componentDidMount(), dm(), ds() (+43 more)
+### Community 0 - "includes"
+Cohesion: 0.06
+Nodes (58): b_e(), bo(), componentDidMount(), componentDidUpdate(), contains(), ds(), DTe(), E_e() (+50 more)
 
 ### Community 1 - "content.ts"
-Cohesion: 0.04
-Nodes (112): activeIndicators, addTombstones(), appInstallationStatus, attachCommentCardEvents(), attachInstallationPromptEvents(), attachOAuthEvents(), attachRetryEvents(), cachedSelectedClasses (+104 more)
+Cohesion: 0.05
+Nodes (106): activeIndicators, addTombstones(), appInstallationStatus, applyPendingHighlight(), attachCommentCardEvents(), attachInstallationPromptEvents(), attachOAuthEvents(), attachRetryEvents() (+98 more)
 
 ### Community 2 - "validate.py"
 Cohesion: 0.07
 Nodes (45): benchmark_pair(), count_tokens(), main(), print_table(), main(), print_usage(), backup_dir_for(), build_compress_prompt() (+37 more)
 
-### Community 3 - "main.ts"
-Cohesion: 0.17
-Nodes (29): applyPendingHighlight(), findDomParagraphs(), handleTextSelection(), hideSelectionButton(), highlightTextInElement(), renderDOMIndicatorsForFile(), showSelectionButton(), createLivePreviewExtension() (+21 more)
+### Community 3 - "i"
+Cohesion: 0.06
+Nodes (117): aW(), Cv(), Nb(), qv(), yv(), _a(), bbox(), Bf() (+109 more)
 
 ### Community 4 - "CommentsOverlay"
 Cohesion: 0.06
@@ -512,13 +516,17 @@ Nodes (34): actionIconBtn(), applyCommentsUpdate(), applyPendingAnchorHighlight(
 Cohesion: 0.03
 Nodes (58): scripts, build, build:arch-assets, build:arch-site, build:chrome, build:demo-astro, build:embed, build:obsidian (+50 more)
 
+### Community 25 - "GitHubApi"
+Cohesion: 0.15
+Nodes (3): GitHubApi, RepoMetadata, ViewerInfo
+
 ### Community 26 - "starlight-plugin/package.json"
-Cohesion: 0.07
-Nodes (28): dependencies, js-yaml, @md-comments/shared, description, devDependencies, @types/js-yaml, @types/node, typescript (+20 more)
+Cohesion: 0.06
+Nodes (34): dependencies, js-yaml, @md-comments/shared, description, devDependencies, @types/js-yaml, @types/node, typescript (+26 more)
 
 ### Community 27 - "pagefind-ui.js"
 Cohesion: 0.04
-Nodes (80): _a(), aa(), addEventListener(), Ae(), attributeChangedCallback(), ba(), bs(), Bt() (+72 more)
+Nodes (82): _a(), aa(), addEventListener(), Ae(), attributeChangedCallback(), ba(), bs(), Bt() (+74 more)
 
 ### Community 28 - "esbuild.js"
 Cohesion: 0.16
@@ -530,7 +538,7 @@ Nodes (24): 100% Coverage Preservation Strategy, 1. Floating Action Button (FAB)
 
 ### Community 30 - "shared/types.ts"
 Cohesion: 0.07
-Nodes (32): collectCommentAuthors(), displayNameCache, pendingFetches, EMPTY, extractMentionLogins(), CommentBackend, CommentStorageKey, dispatchCommitCommentNotification() (+24 more)
+Nodes (33): displayNameCache, pendingFetches, EMPTY, normalizeCommentsFile(), normalizeInlineComment(), normalizePageComment(), normalizeReply(), CommentBackend (+25 more)
 
 ### Community 31 - "compilerOptions"
 Cohesion: 0.13
@@ -549,8 +557,8 @@ Cohesion: 0.20
 Nodes (7): chromeDestDir, chromeSrcDir, fs, path, rootDir, vscodeDest, vscodeSrc
 
 ### Community 43 - "shared/package.json"
-Cohesion: 0.09
-Nodes (21): dependencies, js-yaml, devDependencies, @types/js-yaml, @types/node, typescript, exports, js-yaml (+13 more)
+Cohesion: 0.07
+Nodes (27): dependencies, js-yaml, devDependencies, @types/js-yaml, @types/node, typescript, exports, js-yaml (+19 more)
 
 ### Community 44 - "Caveman Compress"
 Cohesion: 0.17
@@ -618,7 +626,7 @@ Nodes (7): Contributors, Decision Making, Governance Model, Maintainers, Project
 
 ### Community 68 - "Changelog"
 Cohesion: 0.18
-Nodes (10): [1.1.2] - 2026-08-17, [1.1.5] - 2026-08-27, [1.3.0] - 2026-09-06, [1.4.1] - 2026-09-10, Added, Breaking Changes, Changelog, Fixed (+2 more)
+Nodes (10): [1.2.3] - 2026-09-03, [1.3.0] - 2026-09-06, [1.4.10] - 2026-12-05, [1.4.6] - 2026-09-22, Added, Changelog, Fixed, Fixed (+2 more)
 
 ### Community 70 - "vscodeFixture.ts"
 Cohesion: 0.06
@@ -642,19 +650,19 @@ Nodes (25): dependencies, @md-comments/shared, @md-comments/starlight, devDepend
 
 ### Community 78 - "devDependencies"
 Cohesion: 0.06
-Nodes (35): allure-commandline, allure-playwright, allure-vitest, eslint, eslint-plugin-security, likec4, monocart-coverage-reports, devDependencies (+27 more)
+Nodes (35): allure-commandline, allure-playwright, allure-vitest, eslint, likec4, monocart-coverage-reports, devDependencies, allure-commandline (+27 more)
 
 ### Community 79 - "compilerOptions"
 Cohesion: 0.14
 Nodes (13): compilerOptions, declaration, esModuleInterop, forceConsistentCasingInFileNames, module, moduleResolution, outDir, rootDir (+5 more)
 
-### Community 80 - "s"
-Cohesion: 0.07
-Nodes (27): s, merge(), addRelation(), bl(), commonAncestor(), Dg(), difference(), from() (+19 more)
-
-### Community 81 - "markdownItPlugin.ts"
+### Community 80 - "get"
 Cohesion: 0.08
-Nodes (53): attachMentionAutocomplete(), renderAuthor(), renderAvatar(), renderCommentBody(), renderCommentCard(), resolveDisplayName(), showCommentTooltip(), getStoredToken() (+45 more)
+Nodes (26): cf(), colorsForCompounds(), difference(), from(), gc(), get(), getOrCreateFromMarkdown(), getOrCreateFromText() (+18 more)
+
+### Community 81 - "e"
+Cohesion: 0.06
+Nodes (87): at(), it(), ot(), Tn(), Aa(), ah(), aM(), at() (+79 more)
 
 ### Community 82 - "Part I: The 14 System Invariants"
 Cohesion: 0.11
@@ -666,7 +674,7 @@ Nodes (9): 1. Configure in `astro.config.mjs`, 2. Standard Astro Sites (Non-Star
 
 ### Community 84 - "likec4-views.js"
 Cohesion: 0.00
-Nodes (426): oV(), a9(), addEditVariable(), addVariantChild(), Ade(), aee(), ag(), ak() (+418 more)
+Nodes (447): a9(), ab(), addDependent(), addEditVariable(), addVariantChild(), Ade(), aee(), ag() (+439 more)
 
 ### Community 86 - "AppDelegate"
 Cohesion: 0.10
@@ -745,16 +753,16 @@ Cohesion: 0.18
 Nodes (11): @types/vscode, devDependencies, @types/js-yaml, @types/node, @types/vscode, typescript, @vscode/vsce, @types/js-yaml (+3 more)
 
 ### Community 111 - "W"
-Cohesion: 0.31
-Nodes (9): ce(), cu(), Ee(), $on(), Ru(), su(), ue(), Vr() (+1 more)
+Cohesion: 0.19
+Nodes (14): b(), ce(), cu(), Ee(), i(), Jr(), m(), $on() (+6 more)
 
 ### Community 112 - "mdComments.sidebarWidth"
 Cohesion: 0.22
 Nodes (9): properties, title, configuration, default, description, maximum, minimum, type (+1 more)
 
-### Community 113 - "scale"
-Cohesion: 0.25
-Nodes (11): derivative(), normal(), __normal2(), __normal3(), offset(), outline(), outlineshapes(), raise() (+3 more)
+### Community 113 - "push"
+Cohesion: 0.02
+Nodes (133): addRelation(), ape(), at(), Av(), ave(), awe(), bbox(), bde() (+125 more)
 
 ### Community 114 - "architecture-site/src/components/Header.astro"
 Cohesion: 0.24
@@ -814,19 +822,19 @@ Nodes (4): repository, directory, type, url
 
 ### Community 131 - "main-DxQ9nvZ6.js"
 Cohesion: 0.01
-Nodes (368): As(), br(), cn(), cx(), ds(), Dt(), gM(), gn() (+360 more)
+Nodes (180): "node_modules/mark.js/dist/mark.js"(), Jk(), JP(), KP(), KW(), QW(), VT(), Ds() (+172 more)
 
-### Community 132 - "TelemetryKillSwitch"
-Cohesion: 0.13
-Nodes (4): contentTelemetry, ObsidianTelemetryAdapter, TelemetryKillSwitch, IdeTelemetryManager
+### Community 132 - "client.ts"
+Cohesion: 0.06
+Nodes (21): contentTelemetry, ContentTelemetryManager, BackgroundTelemetryManager, ObsidianTelemetryAdapter, HttpTelemetryTransport, OtelTelemetryClient, Fingerprinter, TelemetryKillSwitch (+13 more)
 
 ### Community 133 - "internal-DE3OytvW.js"
 Cohesion: 0.01
-Nodes (93): Ar(), aw(), Ay(), ba(), basename(), bd(), bt(), ci() (+85 more)
+Nodes (95): Ar(), as(), aw(), Ay(), Bb(), bd(), breadcrumbs(), ci() (+87 more)
 
-### Community 134 - "push"
-Cohesion: 0.06
-Nodes (60): Ps(), ac(), Bu(), cc(), cf(), Co(), colorsForCompounds(), consume() (+52 more)
+### Community 134 - "add"
+Cohesion: 0.09
+Nodes (32): add(), addRelation(), allIncoming(), allOutgoing(), Bu(), defaultView(), fs(), has() (+24 more)
 
 ### Community 135 - "Markdown Comments Test Fixture"
 Cohesion: 0.33
@@ -1042,31 +1050,31 @@ Nodes (3): Overview, Real-Time Sidebar Comment & Author Search, User Journey (Gh
 
 ### Community 190 - "hooks-XtIdlWL4.js"
 Cohesion: 0.01
-Nodes (507): Gu(), et(), Aa(), ac(), add(), addDependent(), addListeners(), addValue() (+499 more)
+Nodes (199): id, $a(), addDependent(), addVariantChild(), ae(), Ag(), aI(), ak() (+191 more)
 
-### Community 191 - "j"
-Cohesion: 0.09
-Nodes (28): Bb(), Bg(), cool(), en(), fs(), hot(), ie(), isDynamicView() (+20 more)
+### Community 191 - "ul"
+Cohesion: 0.05
+Nodes (88): _s(), um(), la(), Lc(), Nd(), ra(), _t(), ta() (+80 more)
 
 ### Community 192 - "telemetry-proxy/package.json"
 Cohesion: 0.12
 Nodes (16): @cloudflare/workers-types, description, devDependencies, @cloudflare/workers-types, typescript, wrangler, typescript, main (+8 more)
 
-### Community 193 - "uf"
-Cohesion: 0.08
-Nodes (46): Ge(), FF(), Gf(), iF(), Ld(), rd(), Je(), af() (+38 more)
+### Community 193 - "find"
+Cohesion: 0.07
+Nodes (54): Je(), Rd(), af(), Bd(), cp(), df(), dQ(), Ef() (+46 more)
 
 ### Community 194 - "Autonomous Execution Sequence"
 Cohesion: 0.12
 Nodes (15): Autonomous Execution Sequence, Autonomous Production Release Procedure, Release Invariants, Step 10: Monitor Deployments & Pages Sync, Step 11: Live Endpoint & Asset Verification, Step 12: Sync Local Main Branch, Step 1: Determine Target Version & Clean State, Step 2: Mandatory Full Regression Gate (+7 more)
 
 ### Community 211 - "commentStore.ts"
-Cohesion: 0.08
-Nodes (65): vscode, mockGlobalState, mockGlobalStore, mockSecrets, mockSecretStore, CommentActionMessage, executeCommentAction(), resolveText() (+57 more)
+Cohesion: 0.06
+Nodes (80): vscode, mockGlobalState, mockGlobalStore, mockSecrets, mockSecretStore, getAuthor(), warmAuthorCache(), MarkdownCommentsCodeLensProvider (+72 more)
 
 ### Community 212 - "constructor"
-Cohesion: 0.05
-Nodes (74): actorBox(), addActors(), addCompound(), addStep(), after(), attachTimeline(), bye(), cancel() (+66 more)
+Cohesion: 0.02
+Nodes (151): actorBox(), addActors(), addCompound(), addElement(), addImportedElement(), addStep(), after(), attachTimeline() (+143 more)
 
 ### Community 213 - "C4 Architecture Model"
 Cohesion: 0.14
@@ -1080,9 +1088,9 @@ Nodes (43): 100% Coverage Preservation, 1. Creation & Provisioning (100% Free Ti
 Cohesion: 0.14
 Nodes (13): compilerOptions, lib, module, moduleResolution, noEmit, skipLibCheck, strict, target (+5 more)
 
-### Community 216 - "src/author.ts"
-Cohesion: 0.08
-Nodes (56): clearAuthorCache(), fallbackAuthor(), getCachedAuthor(), githubAvatarUrl(), isCacheValid(), setCachedAuthor(), MarkdownIt, requireFromVsCode (+48 more)
+### Community 216 - "markdownItPlugin.ts"
+Cohesion: 0.05
+Nodes (97): attachMentionAutocomplete(), clearAuthorCache(), extractMentionLogins(), fallbackAuthor(), getCachedAuthor(), githubAvatarUrl(), githubProfileUrl(), isCacheValid() (+89 more)
 
 ### Community 217 - "Live Test Repository Playwright Automation on md-comments-test"
 Cohesion: 0.50
@@ -1096,9 +1104,9 @@ Nodes (3): Hermetic Playwright E2E Automation for Chrome Extension, Overview, Us
 Cohesion: 0.25
 Nodes (8): content, additionalProperties, properties, required, type, type, banner, content
 
-### Community 220 - "toString"
-Cohesion: 0.08
-Nodes (29): Q(), ah(), bc(), bp(), c_e(), Dge(), eLe(), [Ex]() (+21 more)
+### Community 220 - "xW"
+Cohesion: 0.05
+Nodes (78): bW(), xW(), Ca(), Xe(), aa(), actorBox(), addActors(), addCompound() (+70 more)
 
 ### Community 221 - "MockOtelCollector"
 Cohesion: 0.20
@@ -1119,6 +1127,10 @@ Nodes (9): 1. DFD Level 0: System Context, 2. DFD Level 1: Subsystems Data Flow,
 ### Community 225 - "Architectural Sequence Diagrams"
 Cohesion: 0.22
 Nodes (9): Architectural Sequence Diagrams, Sequence 1: Text Selection, FNV-1a Hash Anchoring & Comment Creation, Sequence 2: Thread Reply, Reaction, Edit & In-Place Optimistic Preview Sync, Sequence 3: Multi-Tiered Authentication & Token Persistence Lifecycle, Sequence 4: Git-Ref Tree & Commit Pipeline with Base Tree SHA Resolution, Sequence 5: Resilient Comment Deletion & In-Preview Modal Confirmation Flow, Sequence 6: Markdown Mutation & Fuzzy Re-Anchoring Cascade, Sequence 7: Author Identity Resolution & Display Name Formatting (+1 more)
+
+### Community 226 - "H"
+Cohesion: 0.06
+Nodes (64): cn(), gn(), Gt(), H(), hn(), NA(), sn(), tr() (+56 more)
 
 ### Community 227 - "enum"
 Cohesion: 0.33
@@ -1152,9 +1164,9 @@ Nodes (17): archSitePkg, d2Files, demoAstroGuides, invariantsDocPath, requiredC4
 Cohesion: 0.39
 Nodes (7): CANONICAL_DARK_THEME, CANONICAL_LIGHT_THEME, getContrastRatio(), getLuminance(), resolveThemeScope(), RuntimeEnvironment, ThemeColors
 
-### Community 235 - "repoManager.ts"
-Cohesion: 0.14
-Nodes (12): GitHubRepoInfo, parseGitHubPageUrl(), parseGitHubRemote(), handleTurboLoad(), commitHashCache, execFileAsync, getGitCommitHash(), getGitCommitHashSync() (+4 more)
+### Community 235 - "dom.spec.ts"
+Cohesion: 0.21
+Nodes (4): GitHubRepoInfo, parseGitHubPageUrl(), parseGitHubRemote(), handleTurboLoad()
 
 ### Community 236 - "bump-version.mjs"
 Cohesion: 0.36
@@ -1176,13 +1188,13 @@ Nodes (8): fs, main(), parseMajorMinor(), path, verifyEmbedPackaging(), verifyMa
 Cohesion: 0.09
 Nodes (22): 10. `INV-MUTATION-GUARD`, 11. `INV-BASE-TREE-SHA`, 12. `INV-AUTH-PERSISTENCE`, 13. `INV-MODAL-CONFIRMATION`, 14. `INV-SILENT-BG-REFRESH`, 1. `INV-OAUTH-ONLY` (No PATs), 2. `INV-FAST-FORWARD-RETRY`, 3. `INV-ZERO-CLIENT-SECRETS` (+14 more)
 
-### Community 241 - "client.ts"
-Cohesion: 0.23
-Nodes (10): Fingerprinter, ClientInterface, LogLevel, SanitizedException, TelemetryClientOptions, LOCAL_PATH_PATTERNS, TOKEN_PATTERNS, UniversalSanitizer (+2 more)
+### Community 241 - "ju"
+Cohesion: 0.09
+Nodes (48): d, cn(), L(), on(), Z(), an(), B(), By() (+40 more)
 
-### Community 242 - "i"
-Cohesion: 0.03
-Nodes (283): bM(), Gt(), NA(), Nk(), wW(), xg(), Cv(), Dp() (+275 more)
+### Community 242 - "get"
+Cohesion: 0.04
+Nodes (125): bM(), Gf(), Lt(), pW(), Ut(), Gp(), kt(), ny() (+117 more)
 
 ### Community 243 - "architecture/README.md"
 Cohesion: 0.25
@@ -1196,9 +1208,9 @@ Nodes (20): devDependencies, astro, @astrojs/check, @astrojs/starlight, typescri
 Cohesion: 0.40
 Nodes (4): Cloudflare Worker Telemetry Proxy Terraform IaC, Deployment with Terraform, Deployment with Wrangler (Zero-Terraform Alternative), Prerequisites
 
-### Community 246 - "background.ts"
-Cohesion: 0.18
-Nodes (10): api, DeviceCodeResponse, ExtensionMessage, handleGetSessionToken(), refreshDeviceToken(), browserRuntime, browserStorage, GenericRecord (+2 more)
+### Community 246 - "chrome-extension/src/githubAuth.ts"
+Cohesion: 0.12
+Nodes (25): api, DeviceCodeResponse, ExtensionMessage, handleGetSessionToken(), refreshDeviceToken(), browserRuntime, browserStorage, GenericRecord (+17 more)
 
 ### Community 247 - "ow"
 Cohesion: 0.14
@@ -1257,16 +1269,16 @@ Cohesion: 0.18
 Nodes (11): getCompletedToolCalls(), getResult(), handleMessagesSnapshotEvent(), He(), prepareAssistantMessage(), process(), replay(), reset() (+3 more)
 
 ### Community 284 - "constructor"
-Cohesion: 0.07
-Nodes (41): addElement(), addImportedElement(), Av(), bs(), by(), constructor(), createDraft(), defineProperty() (+33 more)
+Cohesion: 0.06
+Nodes (50): addElement(), addImportedElement(), Av(), bs(), by(), children(), constructor(), createDraft() (+42 more)
 
-### Community 286 - "constructor"
-Cohesion: 0.08
-Nodes (65): actorBox(), addActors(), addCompound(), addConstraint(), addEditVariable(), addStep(), _addWithArtificialVariable(), allDummies() (+57 more)
+### Community 286 - "size"
+Cohesion: 0.12
+Nodes (42): addConstraint(), addEditVariable(), _addWithArtificialVariable(), allDummies(), _anyPivotableSymbol(), cells(), _chooseSubject(), coefficientFor() (+34 more)
 
 ### Community 287 - "ui-core.DS9ElEro.js"
 Cohesion: 0.10
-Nodes (22): cl(), d(), $destroy(), du(), Gr(), ie(), lu(), nl() (+14 more)
+Nodes (25): bu(), c(), d(), $destroy(), du(), Gr(), h(), Hu() (+17 more)
 
 ### Community 288 - "content/docs/architecture/c4-architecture.md"
 Cohesion: 0.12
@@ -1274,87 +1286,95 @@ Nodes (16): 1. Architectural Strategy & Design Principles, 2. Level 1: System Co
 
 ### Community 289 - "AIChat-VqYP1yar.js"
 Cohesion: 0.05
-Nodes (34): approvalRequested(), clientCreated(), dn(), Dt(), emitEvent(), errorChanged(), findApplicable(), getIdentifier() (+26 more)
+Nodes (38): approvalRequested(), Ce(), clientCreated(), dn(), Dt(), emitEvent(), errorChanged(), findApplicable() (+30 more)
 
 ### Community 290 - "CommentsApp"
 Cohesion: 0.09
 Nodes (19): AuthModal, authorsMatch(), CommentsApp, decodeBase64Utf8(), escapeHtml(), ExtensionBridgeClient, fetchGitHubViewer(), formatConcreteTime() (+11 more)
 
 ### Community 291 - "includes"
-Cohesion: 0.06
-Nodes (38): $set(), Wl(), Ob(), Ab(), am(), Cb(), cu(), Db() (+30 more)
+Cohesion: 0.07
+Nodes (31): $set(), Wl(), Ab(), am(), Cb(), cu(), Db(), dirname() (+23 more)
 
-### Community 292 - "H"
-Cohesion: 0.09
-Nodes (65): bi(), bn(), bo(), ci(), co(), di(), dO(), Ei() (+57 more)
+### Community 292 - "l"
+Cohesion: 0.06
+Nodes (129): E, N(), ac(), al(), As(), bc(), Bd(), bF() (+121 more)
 
 ### Community 293 - "embed/package.json"
-Cohesion: 0.07
-Nodes (29): description, devDependencies, esbuild, @types/node, typescript, exports, ./dist/md-comments.css, ./dist/md-comments.js (+21 more)
+Cohesion: 0.06
+Nodes (33): description, devDependencies, esbuild, @types/node, typescript, exports, ./dist/md-comments.css, ./dist/md-comments.js (+25 more)
 
 ### Community 294 - "bn"
-Cohesion: 0.20
-Nodes (12): bn(), cn(), deserialize(), getState(), on(), parse(), sn(), write() (+4 more)
+Cohesion: 0.14
+Nodes (14): Ae(), bn(), deserialize(), Ee(), getState(), ke(), Oe(), parse() (+6 more)
 
-### Community 295 - "Z"
-Cohesion: 0.06
-Nodes (41): allIncoming(), allOutgoing(), breadcrumbs(), children(), defaultView(), descendants(), dy(), Ff() (+33 more)
+### Community 295 - "get"
+Cohesion: 0.08
+Nodes (48): addListeners(), attachDevTools(), Av(), ba(), Bg(), cancel(), clear(), clearAnimation() (+40 more)
 
 ### Community 296 - "content/docs/architecture/data-flow-diagrams.md"
 Cohesion: 0.17
 Nodes (11): 1. DFD Level 0: System Context, 2. DFD Level 1: Subsystems Data Flow, 3. DFD Level 2: Storage & Ref Pipeline, Critical Storage Invariants, DFD Level 0: System Context (D2 + ELK), DFD Level 1: Subsystem Data Flows P1-P6 (D2 + ELK), DFD Level 2: Git Ref & Base Tree SHA Pipeline (D2 + ELK), Process Specifications (+3 more)
 
 ### Community 297 - "pagefind-component-ui.js"
-Cohesion: 0.05
-Nodes (69): A(), attributeChangedCallback(), b(), Be(), Ce(), checkForTemplates(), clear(), clearAll() (+61 more)
+Cohesion: 0.06
+Nodes (49): A(), attributeChangedCallback(), b(), Be(), Ce(), checkForTemplates(), closeDropdown(), connectedCallback() (+41 more)
 
 ### Community 298 - "a"
-Cohesion: 0.04
-Nodes (273): a(), s(), ZD(), hc(), mc(), ro(), vD(), xT() (+265 more)
+Cohesion: 0.05
+Nodes (249): a(), f(), p(), s(), ZD(), vD(), A(), Ace() (+241 more)
 
-### Community 301 - "Hr"
-Cohesion: 0.24
-Nodes (8): g, S(), v, w(), fl(), Ir(), Lr(), Hr()
+### Community 301 - "Search.astro_astro_type_script_index_0_lang.DX8jrZgA.js"
+Cohesion: 0.28
+Nodes (7): g, S(), v, w(), fl(), Ir(), Lr()
 
 ### Community 302 - "content/docs/architecture/components-integration.md"
 Cohesion: 0.20
 Nodes (9): 1. Monorepo Package Topology, 2. VS Code Extension & Webview IPC Protocol, 3. Cross-Browser Communication Architecture, 4. Component Resilience & Defenses, Component Integration Topology (D2 + ELK), Extension Host $\to$ Webview, IPC Message Types, Package Catalog (+1 more)
 
-### Community 303 - "De"
-Cohesion: 0.22
-Nodes (9): Ae(), Ce(), De(), Ee(), ke(), Oe(), read(), toModelMessages() (+1 more)
+### Community 303 - "forEach"
+Cohesion: 0.06
+Nodes (46): add(), Au(), bH(), bu(), ch(), cu(), events(), eW() (+38 more)
+
+### Community 306 - "update"
+Cohesion: 0.07
+Nodes (40): addValue(), bindToMotionValue(), bk(), cA(), createPanHandlers(), Da(), enqueue(), _error() (+32 more)
 
 ### Community 307 - "size"
 Cohesion: 0.13
 Nodes (39): addConstraint(), _addWithArtificialVariable(), allDummies(), _anyPivotableSymbol(), cells(), _chooseSubject(), coefficientFor(), constant() (+31 more)
 
-### Community 308 - "push"
-Cohesion: 0.02
-Nodes (224): hH(), Bo(), aa(), ac(), ad(), addRelation(), al(), ao() (+216 more)
+### Community 308 - "slice"
+Cohesion: 0.03
+Nodes (171): hH(), aa(), Aae(), ac(), ad(), al(), applyPatches(), ba() (+163 more)
 
 ### Community 309 - "pagefind.js"
 Cohesion: 0.12
 Nodes (38): constructor(), debouncedSearch(), decompress(), dequeueNextFetch(), destroy(), enterPlaygroundMode(), filters(), findIndex() (+30 more)
+
+### Community 310 - "qd"
+Cohesion: 0.10
+Nodes (30): Ps(), af(), bs(), cf(), dc(), Df(), ef(), es() (+22 more)
 
 ### Community 311 - "es-Di-8KFnK.js"
 Cohesion: 0.12
 Nodes (34): anyOf, image, ae(), b(), C(), ce(), d(), de() (+26 more)
 
 ### Community 312 - "Obsidian Plugin Guide"
-Cohesion: 0.12
-Nodes (14): App Icon PNG, App Icon SVG, Comments Example Note, Obsidian Plugin Guide, CommentComposerModal, DEFAULT_SETTINGS, MarkdownCommentsPlugin, MarkdownCommentsSettings (+6 more)
+Cohesion: 0.08
+Nodes (40): App Icon PNG, App Icon SVG, findHeadingContext(), findParagraphForNode(), handleParagraphDblClick(), handleTextSelection(), hideSelectionButton(), showSelectionButton() (+32 more)
 
 ### Community 313 - "register"
 Cohesion: 0.11
-Nodes (26): i(), l(), s(), add(), appendResults(), buildTemplateData(), getPlaceholder(), getResultRenderer() (+18 more)
+Nodes (25): i(), l(), s(), announceResults(), appendResults(), buildTemplateData(), cleanup(), clearLoadingAnnouncement() (+17 more)
 
 ### Community 314 - "setupEventHandlers"
-Cohesion: 0.15
-Nodes (23): activateCurrentSelection(), announceResults(), cleanup(), clearLoadingAnnouncement(), clearSelection(), closeDropdown(), disconnectedCallback(), findNeighborAnchor() (+15 more)
+Cohesion: 0.18
+Nodes (17): activateCurrentSelection(), clearSelection(), findNeighborAnchor(), getOptionsForResult(), getResultAndOffsetFromElement(), handleClose(), handleModalClose(), handleResultLoaded() (+9 more)
 
 ### Community 315 - "emitMessagesChange"
-Cohesion: 0.13
-Nodes (33): clearMessages(), completeAllToolCalls(), completeAllToolCallsForMessage(), completeToolCall(), createMessageState(), emitMessagesChange(), emitTextUpdateForMessage(), ensureAssistantMessage() (+25 more)
+Cohesion: 0.14
+Nodes (30): clearMessages(), completeAllToolCalls(), completeAllToolCallsForMessage(), completeToolCall(), createMessageState(), emitMessagesChange(), emitTextUpdateForMessage(), ensureAssistantMessage() (+22 more)
 
 ### Community 316 - "content/docs/architecture/sequence-diagrams.md"
 Cohesion: 0.22
@@ -1364,9 +1384,9 @@ Nodes (8): Sequence 1: Text Selection, FNV-1a Hash Anchoring & Comment Creation,
 Cohesion: 0.22
 Nodes (8): 1. Configure in `astro.config.mjs`, 2. Standard Astro Sites (Non-Starlight), Authentication: GitHub OAuth Device Flow, Configuration Options, Custom Page-Level Comments, Features, Installation, Quickstart
 
-### Community 318 - "Jr"
-Cohesion: 0.22
-Nodes (10): b(), c(), h(), i(), Jr(), m(), N(), p() (+2 more)
+### Community 318 - "fn"
+Cohesion: 0.11
+Nodes (28): ar(), br(), dr(), er(), FL(), fn(), fr(), hr() (+20 more)
 
 ### Community 319 - "pagefind-worker.js"
 Cohesion: 0.15
@@ -1381,32 +1401,36 @@ Cohesion: 0.12
 Nodes (21): _append(), copy(), data(), _doProcessBlock(), finalize(), freeze(), gy(), Hm() (+13 more)
 
 ### Community 322 - "page.B1D-nYk3.js"
-Cohesion: 0.33
-Nodes (12): a(), c(), d, E(), g(), L(), m(), p() (+4 more)
+Cohesion: 0.38
+Nodes (11): a(), c(), E(), g(), L(), m(), p(), u() (+3 more)
 
 ### Community 323 - "ze"
-Cohesion: 0.12
-Nodes (34): abortSubscriptionLoop(), addToolResult(), cancelInFlightStream(), checkForContinuation(), clear(), constructor(), consumeSubscription(), drainPostStreamActions() (+26 more)
+Cohesion: 0.14
+Nodes (30): abortSubscriptionLoop(), cancelInFlightStream(), clear(), constructor(), consumeSubscription(), drainPostStreamActions(), ensureSubscription(), generateUniqueId() (+22 more)
 
 ### Community 324 - "guides/safari-extension-guide.md"
 Cohesion: 0.25
 Nodes (7): 1. Quick Installation (macOS), 2. Enabling the Extension in Safari, 3. Building From Source (Developers), 4. Running Automated Tests, 5. Security Invariant (`INV-NO-PAT`), Build Commands, Prerequisites
 
+### Community 325 - "dl"
+Cohesion: 0.12
+Nodes (25): bl(), cl(), dH(), dl(), eh(), FV(), hl(), invoke() (+17 more)
+
 ### Community 326 - "properties"
 Cohesion: 0.10
 Nodes (20): type, properties, default, type, anyOf, default, anyOf, anyOf (+12 more)
 
-### Community 327 - "includes"
+### Community 327 - "get"
 Cohesion: 0.02
-Nodes (156): Aae(), age(), Ai(), aLe(), an(), Ar(), b_e(), be() (+148 more)
+Nodes (190): xu(), add(), age(), Ai(), aLe(), an(), are(), ax() (+182 more)
 
 ### Community 328 - "ia"
-Cohesion: 0.11
-Nodes (24): Ab(), op(), sp(), aa(), bv(), description(), ea(), ei() (+16 more)
+Cohesion: 0.20
+Nodes (11): op(), sp(), ei(), ia(), ja(), jr(), ka(), na() (+3 more)
 
 ### Community 329 - "start"
-Cohesion: 0.02
-Nodes (147): Abe(), Ace(), addListeners(), addValue(), animation(), arcs(), attachDevTools(), attributeChangedCallback() (+139 more)
+Cohesion: 0.03
+Nodes (125): Abe(), addListeners(), addValue(), ao(), arcs(), attachDevTools(), Bbe(), bj() (+117 more)
 
 ### Community 330 - "mentionAutocomplete.js"
 Cohesion: 0.50
@@ -1420,9 +1444,9 @@ Nodes (6): 1. AI-Orchestrated Documentation, 2. Human-Orchestrated Comments on R
 Cohesion: 0.14
 Nodes (14): tag, additionalProperties, default, type, default, items, type, additionalProperties (+6 more)
 
-### Community 334 - "j"
-Cohesion: 0.22
-Nodes (11): j(), ju(), Ku(), Ou(), Pu(), ss(), te(), _u() (+3 more)
+### Community 334 - "nl"
+Cohesion: 0.14
+Nodes (16): cl(), ie(), j(), ju(), Ku(), nl(), oe(), Ou() (+8 more)
 
 ### Community 335 - "sync-docs-to-astro.mjs"
 Cohesion: 0.14
@@ -1433,8 +1457,8 @@ Cohesion: 0.14
 Nodes (14): anyOf, default, type, type, type, badge, hidden, label (+6 more)
 
 ### Community 337 - "Tk"
-Cohesion: 0.04
-Nodes (84): rW(), az(), Yk(), _4(), _6(), a8(), afe(), b3() (+76 more)
+Cohesion: 0.03
+Nodes (121): rW(), az(), Yk(), Q(), _4(), _6(), a6(), afe() (+113 more)
 
 ### Community 338 - "feedAutoScroll.test.ts"
 Cohesion: 0.40
@@ -1444,13 +1468,13 @@ Nodes (3): MockEventListener, mockEventListeners, mockStorage
 Cohesion: 0.10
 Nodes (19): compilerOptions, declaration, declarationMap, esModuleInterop, forceConsistentCasingInFileNames, lib, module, moduleResolution (+11 more)
 
-### Community 340 - "listen"
-Cohesion: 0.47
-Nodes (6): ave(), fze(), listen(), N9(), ove(), uve()
+### Community 340 - "hv"
+Cohesion: 0.14
+Nodes (23): Gu(), Ab(), ds(), fs(), Gb(), Hb(), hv(), kb() (+15 more)
 
-### Community 341 - "curveintersects"
-Cohesion: 0.40
-Nodes (6): bbox(), curveintersects(), intersects(), lineIntersects(), overlaps(), selfintersects()
+### Community 341 - "render"
+Cohesion: 0.17
+Nodes (20): add(), clearAll(), close(), createOption(), dispatchFilterChange(), ensureId(), _handleClickOutside(), handleMenuKeydown() (+12 more)
 
 ### Community 342 - "architecture-site/src/content/docs/index.md"
 Cohesion: 0.40
@@ -1469,64 +1493,68 @@ Cohesion: 0.40
 Nodes (3): MockEventListener, mockEventListeners, mockStorage
 
 ### Community 347 - "CommentStore"
-Cohesion: 0.24
-Nodes (7): CommentStore, newId(), normalizeCommentsFile(), normalizeInlineComment(), normalizePageComment(), normalizeReply(), CommentRootType
+Cohesion: 0.33
+Nodes (3): CommentStore, newId(), CommentRootType
 
-### Community 349 - "at"
-Cohesion: 0.09
-Nodes (26): ancestors(), ascendingSiblings(), at(), colors(), computeFrom(), descendingSiblings(), fb(), firstStep() (+18 more)
+### Community 349 - "Uv"
+Cohesion: 0.10
+Nodes (23): ancestors(), ascendingSiblings(), colors(), computeFrom(), descendingSiblings(), fb(), firstStep(), gb() (+15 more)
 
 ### Community 350 - "docs"
 Cohesion: 0.22
 Nodes (8): title, definitions, docs, additionalProperties, required, type, $ref, $schema
 
-### Community 351 - "bu"
-Cohesion: 0.20
-Nodes (5): c, f, bu(), Hu(), xr()
-
 ### Community 352 - "Comment Feed Auto-Scroll on Addition"
 Cohesion: 0.50
 Nodes (3): Comment Feed Auto-Scroll on Addition, Overview, User Journey (Gherkin Scenarios)
 
-### Community 353 - "get"
-Cohesion: 0.02
-Nodes (209): Cy(), a6(), add(), addElement(), addImportedElement(), aj(), allIncoming(), allOutgoing() (+201 more)
+### Community 353 - "Kke"
+Cohesion: 0.04
+Nodes (67): allIncoming(), allOutgoing(), ancestors(), ascendingSiblings(), dequeue(), descendingSiblings(), difference(), dj() (+59 more)
 
 ### Community 355 - "obsidian-plugin/manifest.json"
-Cohesion: 0.22
-Nodes (8): author, authorUrl, description, id, isDesktopOnly, minAppVersion, name, version
+Cohesion: 0.25
+Nodes (7): author, authorUrl, description, isDesktopOnly, minAppVersion, name, version
 
-### Community 356 - ".serialize"
-Cohesion: 0.23
-Nodes (3): Kr(), toJSON(), wr()
+### Community 356 - "E"
+Cohesion: 0.26
+Nodes (3): E(), toJSON(), wr()
 
-### Community 357 - "l"
-Cohesion: 0.06
-Nodes (188): E, at(), $e(), it(), L(), N(), ot(), R() (+180 more)
+### Community 357 - "b_"
+Cohesion: 0.04
+Nodes (119): De(), $e(), Ge(), Re(), te(), z(), bt(), cR() (+111 more)
 
 ### Community 359 - "build.mjs"
 Cohesion: 0.29
 Nodes (5): __dirname, DIST, __filename, ROOT, SRC
 
 ### Community 360 - "pagefind-highlight.js"
-Cohesion: 0.31
-Nodes (9): addHighlightStyles(), constructor(), createMarkInstance(), getHighlightParams(), highlight(), markText(), "node_modules/mark.js/dist/mark.js"(), array() (+1 more)
+Cohesion: 0.52
+Nodes (6): addHighlightStyles(), constructor(), createMarkInstance(), getHighlightParams(), highlight(), markText()
 
 ### Community 361 - "@md-comments/embed"
 Cohesion: 0.29
 Nodes (6): 📄 License, @md-comments/embed, 📦 NPM Installation, Programmatic Usage, 🚀 Quick Start (HTML / CDN), Script Attributes
 
 ### Community 362 - "Me"
-Cohesion: 0.25
-Nodes (9): addToolApprovalResponse(), addUserMessage(), append(), j(), je(), Me(), queuePostStreamAction(), Re() (+1 more)
+Cohesion: 0.40
+Nodes (6): addUserMessage(), append(), j(), je(), Me(), Te()
 
 ### Community 363 - "template"
 Cohesion: 0.33
 Nodes (6): doc, splash, template, default, enum, type
 
-### Community 364 - "getSnapshot"
-Cohesion: 0.06
-Nodes (51): ab(), addDependent(), Bb(), C1(), cb(), createDraft(), currentView(), defineProperty() (+43 more)
+### Community 364 - "c8"
+Cohesion: 0.26
+Nodes (12): a8(), bpe(), c8(), dpe(), fpe(), i8(), jpe(), kpe() (+4 more)
+
+### Community 365 - "yr"
+Cohesion: 0.18
+Nodes (12): Ar(), Cr(), dr(), fr(), jr(), kr(), Lr(), Mr() (+4 more)
+
+### Community 368 - "addToolResult"
+Cohesion: 0.32
+Nodes (8): addToolApprovalResponse(), addToolResult(), checkForContinuation(), F(), handleToolCallResultEvent(), P(), queuePostStreamAction(), shouldAutoSend()
 
 ### Community 370 - "[1.4.0] - 2026-09-10"
 Cohesion: 0.50
@@ -1541,8 +1569,8 @@ Cohesion: 0.24
 Nodes (11): createEventPayload(), debugLog(), dispatchCustomEvent(), dispatchCustomEventShim(), emit(), emitEventToBus(), getGlobalTarget(), onAll() (+3 more)
 
 ### Community 374 - "splitVariantProps"
-Cohesion: 0.18
-Nodes (13): splitVariantProps(), bw(), fw(), gw(), rw(), tw(), ww(), cT() (+5 more)
+Cohesion: 0.22
+Nodes (11): splitVariantProps(), bw(), fw(), gw(), rw(), tw(), ww(), cT() (+3 more)
 
 ### Community 377 - "[1.3.1] - 2026-09-08"
 Cohesion: 0.67
@@ -1560,9 +1588,9 @@ Nodes (3): [1.4.2] - 2026-09-11, Added, Fixed
 Cohesion: 0.67
 Nodes (3): [1.4.3] - 2026-09-13, Added, Fixed
 
-### Community 381 - "hu"
+### Community 381 - "j"
 Cohesion: 0.03
-Nodes (176): $a(), aW(), em(), Et(), ex(), getVelocity(), Hc(), Ho() (+168 more)
+Nodes (134): j(), JM(), Np(), rI(), Fo(), Hr(), jp(), Lb() (+126 more)
 
 ### Community 382 - "[1.4.4] - 2026-09-15"
 Cohesion: 0.67
@@ -1584,17 +1612,21 @@ Nodes (7): ADR-001: Orphan Git Reference (`refs/md-comments/data`) for Comment S
 Cohesion: 0.25
 Nodes (7): c4OutputDir, c4Views, d2OutputDir, d2Sources, interactiveOutputDir, rootDir, tempC4D2Dir
 
-### Community 397 - "__dispatch__"
-Cohesion: 0.26
-Nodes (13): announce(), cacheOptions(), __dispatch__(), __doLoad__(), hasAnnouncementCapability(), __load__(), __search__(), setTranslations() (+5 more)
+### Community 389 - "jm"
+Cohesion: 0.50
+Nodes (5): basename(), Em(), jm(), path(), stem()
 
-### Community 399 - "slice"
-Cohesion: 0.05
-Nodes (45): Ai(), ap(), applyPatches(), bc(), Bf(), bi(), bm(), cd() (+37 more)
+### Community 397 - "__dispatch__"
+Cohesion: 0.21
+Nodes (15): announce(), cacheOptions(), clear(), destroy(), __dispatch__(), __doLoad__(), hasAnnouncementCapability(), __load__() (+7 more)
+
+### Community 399 - "push"
+Cohesion: 0.04
+Nodes (84): ac(), Ai(), ap(), applyPatches(), ba(), bc(), Bf(), Bg() (+76 more)
 
 ### Community 403 - "n"
-Cohesion: 0.06
-Nodes (51): lm(), ad(), add(), al(), cm(), concat(), cw(), dd() (+43 more)
+Cohesion: 0.05
+Nodes (58): lm(), ad(), al(), cm(), concat(), ct(), cw(), dd() (+50 more)
 
 ### Community 405 - "Zero-Proxy Extension Authentication Bridge for Embedded JavaScript"
 Cohesion: 0.50
@@ -1608,28 +1640,28 @@ Nodes (4): ew(), pw(), Dw(), rae()
 Cohesion: 0.67
 Nodes (3): [1.4.9] - 2026-12-05, Added, Fixed
 
-### Community 415 - "oQ"
-Cohesion: 0.14
-Nodes (26): ar(), dr(), fr(), ht(), KN(), kr(), or(), pr() (+18 more)
+### Community 415 - "C"
+Cohesion: 0.06
+Nodes (101): s, g(), Dt(), Et(), ht(), wW(), b(), bm() (+93 more)
 
 ### Community 423 - "Pe"
-Cohesion: 0.27
-Nodes (11): focus(), focusInputAndDelete(), focusInputAndType(), focusNextResults(), focusPreviousInput(), getInputs(), getResults(), Kt() (+3 more)
+Cohesion: 0.17
+Nodes (16): focus(), focusInputAndDelete(), focusInputAndType(), focusNextResults(), focusPreviousInput(), getInputs(), getResults(), Kt() (+8 more)
 
 ## Knowledge Gaps
-- **1380 isolated node(s):** `codegraph`, `CODEGRAPH_MCP_TOOLS`, `root`, `parser`, `browser` (+1375 more)
+- **1392 isolated node(s):** `codegraph`, `CODEGRAPH_MCP_TOOLS`, `root`, `parser`, `browser` (+1387 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **71 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **68 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `a()` connect `a` to `yf`, `main-DxQ9nvZ6.js`, `internal-DE3OytvW.js`, `push`, `slice`, `n`, `constructor`, `H`, `De`, `push`, `es-Di-8KFnK.js`, `hooks-XtIdlWL4.js`, `uf`, `ze`, `includes`, `ia`, `start`, `Tk`, `likec4-views.js`, `constructor`, `toString`, `get`, `l`, `getSnapshot`, `i`, `ow`, `hu`?**
-  _High betweenness centrality (0.036) - this node is a cross-community bridge._
-- **Why does `image` connect `es-Di-8KFnK.js` to `generate_cws_tiles.py`, `a`, `l`, `properties`?**
+- **Why does `a()` connect `a` to `includes`, `i`, `main-DxQ9nvZ6.js`, `internal-DE3OytvW.js`, `add`, `push`, `n`, `C`, `l`, `bn`, `get`, `forEach`, `slice`, `qd`, `es-Di-8KFnK.js`, `fn`, `hooks-XtIdlWL4.js`, `ul`, `find`, `dl`, `get`, `ia`, `start`, `get`, `e`, `Tk`, `hv`, `likec4-views.js`, `constructor`, `xW`, `Kke`, `H`, `b_`, `c8`, `addToolResult`, `ju`, `get`, `push`, `ow`, `j`?**
+  _High betweenness centrality (0.042) - this node is a cross-community bridge._
+- **Why does `image` connect `es-Di-8KFnK.js` to `generate_cws_tiles.py`, `a`, `b_`, `properties`?**
   _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Why does `properties` connect `properties` to `es-Di-8KFnK.js`?**
-  _High betweenness centrality (0.025) - this node is a cross-community bridge._
+  _High betweenness centrality (0.024) - this node is a cross-community bridge._
 - **Are the 363 inferred relationships involving `a()` (e.g. with `addToolResult()` and `Ae()`) actually correct?**
   _`a()` has 363 INFERRED edges - model-reasoned connections that need verification._
 - **Are the 225 inferred relationships involving `i()` (e.g. with `likec4-views.js` and `A()`) actually correct?**

@@ -7,7 +7,7 @@ export class ObsidianTelemetryAdapter {
   private constructor(endpointUrl?: string) {
     this.client = new OtelTelemetryClient({
       serviceName: 'md-comments',
-      serviceVersion: '1.4.9',
+      serviceVersion: '1.4.10',
       clientInterface: 'obsidian-plugin',
       browserPlatform: 'Obsidian Desktop',
       osFamily:

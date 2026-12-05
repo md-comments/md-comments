@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.10] - 2026-12-05
+
+### Fixed
+
+- **npm OIDC Trusted Publishing & Provenance**: Switched `deploy-npm` in `deploy-marketplaces.yml` to Node 24 (`npm >= 11.5.1`), removed `registry-url` token injection that bypassed OIDC auth, made `@md-comments/shared` public, added `repository` provenance metadata across npm packages, and removed silent error suppression on publish failures.
+
 ## [1.4.9] - 2026-12-05
 
 ### Added

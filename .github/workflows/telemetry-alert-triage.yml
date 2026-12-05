@@ -28,7 +28,7 @@ on:
       service_version:
         description: 'Application Release Version'
         required: false
-        default: '1.4.9'
+        default: '1.4.10'
 
 permissions:
   issues: write
