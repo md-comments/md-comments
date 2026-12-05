@@ -69,31 +69,9 @@ export function clearOAuthToken(): void {
  * Tries custom proxy URL, local dev server proxy, or direct GitHub endpoint with CORS error guidance.
  */
 export async function requestDeviceCode(
-  clientId: string = DEFAULT_CLIENT_ID,
-  authProxyUrl?: string
+  clientId: string = DEFAULT_CLIENT_ID
 ): Promise<DeviceCodeResult> {
-  // 1. If explicit authProxyUrl is specified in options
-  if (authProxyUrl) {
-    const base = authProxyUrl.replace(/\/+$/, '');
-    const res = await fetch(`${base}/device-code`, {
-      method: 'POST',
-      headers: {
-        Accept: 'application/json',
-        'Content-Type': 'application/json',
-      },
-      body: JSON.stringify({
-        client_id: clientId,
-        scope: 'public_repo repo',
-      }),
-    });
-    if (!res.ok) {
-      throw new Error(`Auth proxy error (${res.status}): ${await res.text()}`);
-    }
-    const data = await res.json();
-    return { data, pollUrl: `${base}/access-token` };
-  }
-
-  // 2. Try local dev server proxy endpoints (under root and current base path)
+  // 1. Try local dev server proxy endpoints (under root and current base path)
   if (typeof window !== 'undefined') {
     const origin = window.location.origin;
     const pathParts = window.location.pathname.split('/').filter(Boolean);

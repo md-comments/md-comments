@@ -5,14 +5,12 @@ export class AuthModal {
   private modalEl: HTMLElement | null = null;
   private isPolling = false;
   private clientId: string;
-  private authProxyUrl?: string;
 
   constructor(options: MdCommentsPluginOptions | string = {}) {
     if (typeof options === 'string') {
       this.clientId = options || DEFAULT_CLIENT_ID;
     } else {
       this.clientId = options.clientId || DEFAULT_CLIENT_ID;
-      this.authProxyUrl = options.authProxyUrl;
     }
   }
 
@@ -72,7 +70,7 @@ export class AuthModal {
     // Start OAuth Device Flow
     this.isPolling = true;
 
-    requestDeviceCode(this.clientId, this.authProxyUrl)
+    requestDeviceCode(this.clientId)
       .then(({ data, pollUrl }) => {
         if (!this.isPolling) return;
         if (codeEl) codeEl.textContent = data.user_code;

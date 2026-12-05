@@ -28,11 +28,6 @@ export interface MdCommentsPluginOptions {
   clientId?: string;
 
   /**
-   * Custom auth proxy URL (e.g. Cloudflare Worker or backend proxy) for GitHub OAuth Device Flow.
-   */
-  authProxyUrl?: string;
-
-  /**
    * Custom UI configuration options.
    */
   ui?: {

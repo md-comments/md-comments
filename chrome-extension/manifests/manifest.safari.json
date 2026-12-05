@@ -40,8 +40,8 @@
   ],
   "web_accessible_resources": [
     {
-      "resources": ["sidebar.css"],
-      "matches": ["https://github.com/*"]
+      "resources": ["bridge.html", "bridge.js", "sidebar.css"],
+      "matches": ["<all_urls>"]
     }
   ]
 }

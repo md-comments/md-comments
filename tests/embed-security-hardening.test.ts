@@ -19,6 +19,28 @@ describe('Embed Security Hardening & Isolation Invariants', () => {
     }
   });
 
+  it('INV-ABSOLUTE-ZERO-PROXY: strictly bans all proxy endpoints, proxy settings, and proxy relays', () => {
+    const DEMO_HTML_JS = path.resolve(__dirname, '../website/demo-html/embed/md-comments.js');
+    const DEMO_MOCK_JS = path.resolve(__dirname, '../website/demo-mock/embed/md-comments.js');
+    const filesToCheck = [RUNTIME_SRC, DIST_JS, DIST_MIN_JS, DEMO_MOCK_JS, DEMO_HTML_JS];
+    const bannedPatterns = [
+      'authProxyUrl',
+      'vercel.app',
+      'md-comments-oauth',
+      'corsproxy.io',
+      'proxy.cors.sh',
+      '/api/md-comments/auth/device-code',
+      '/api/md-comments/auth/access-token',
+    ];
+
+    for (const filePath of filesToCheck) {
+      const content = fs.readFileSync(filePath, 'utf8');
+      for (const pattern of bannedPatterns) {
+        expect(content).not.toContain(pattern);
+      }
+    }
+  });
+
   it('INV-LEAST-PRIVILEGE-OAUTH: defaults OAuth device flow to public_repo read:user rather than full repo access', () => {
     const content = fs.readFileSync(RUNTIME_SRC, 'utf8');
     expect(content).toContain("scope: this.oauthScope || 'public_repo read:user'");

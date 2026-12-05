@@ -46,50 +46,6 @@ const server = http.createServer(async (req, res) => {
     return;
   }
 
-  // 1. GitHub OAuth Device Flow Proxy
-  if (
-    pathname.includes('/api/md-comments/auth/device-code') ||
-    pathname.includes('/api/md-comments/auth/access-token')
-  ) {
-    if (req.method !== 'POST') {
-      res.writeHead(405, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: 'Method not allowed' }));
-      return;
-    }
-
-    const isDeviceCode = pathname.includes('device-code');
-    const targetUrl = isDeviceCode
-      ? 'https://github.com/login/device/code'
-      : 'https://github.com/login/oauth/access_token';
-
-    const chunks = [];
-    req.on('data', (chunk) => chunks.push(chunk));
-    req.on('end', async () => {
-      try {
-        const bodyStr = Buffer.concat(chunks).toString('utf-8');
-        const parsedBody = bodyStr ? JSON.parse(bodyStr) : {};
-
-        const ghRes = await fetch(targetUrl, {
-          method: 'POST',
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-            'User-Agent': 'Markdown-Comments-Dev-Server',
-          },
-          body: JSON.stringify(parsedBody),
-        });
-
-        const data = await ghRes.json();
-        res.writeHead(ghRes.status, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify(data));
-      } catch (err) {
-        res.writeHead(500, { 'Content-Type': 'application/json' });
-        res.end(JSON.stringify({ error: err.message || 'Proxy error' }));
-      }
-    });
-    return;
-  }
-
   // 2. Static File Serving
   let filePath = path.resolve(WEBSITE_DIR, '.' + path.normalize(pathname));
   if (!filePath.startsWith(WEBSITE_DIR)) {
@@ -128,8 +84,5 @@ const server = http.createServer(async (req, res) => {
 server.listen(PORT, '0.0.0.0', () => {
   console.log(`\n🚀 Website dev server running at: http://localhost:${PORT}/`);
   console.log(`   Instant Mock Demo at:          http://localhost:${PORT}/demo-mock/`);
-  console.log(`   Git Live Demo at:              http://localhost:${PORT}/demo-html/`);
-  console.log(
-    `   GitHub OAuth proxy active at:  http://localhost:${PORT}/api/md-comments/auth/*\n`
-  );
+  console.log(`   Git Live Demo at:              http://localhost:${PORT}/demo-html/\n`);
 });

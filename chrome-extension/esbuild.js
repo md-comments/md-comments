@@ -22,6 +22,12 @@ function copyStaticFiles(outdir, manifestSource) {
     fs.copyFileSync(manifestPath, path.join(outdir, 'manifest.json'));
   }
 
+  // Copy bridge HTML
+  const bridgeHtmlSrc = path.join(__dirname, 'src', 'bridge', 'bridge.html');
+  if (fs.existsSync(bridgeHtmlSrc)) {
+    fs.copyFileSync(bridgeHtmlSrc, path.join(outdir, 'bridge.html'));
+  }
+
   // Copy CSS styles
   const cssSrc = path.join(__dirname, 'src', 'sidebar.css');
   if (fs.existsSync(cssSrc)) {
@@ -55,10 +61,11 @@ async function buildTarget(outdir, manifestSource, isWatch) {
   };
 
   const context = await esbuild.context({
-    entryPoints: [
-      path.join(__dirname, 'src', 'content.ts'),
-      path.join(__dirname, 'src', 'background.ts'),
-    ],
+    entryPoints: {
+      content: path.join(__dirname, 'src', 'content.ts'),
+      background: path.join(__dirname, 'src', 'background.ts'),
+      bridge: path.join(__dirname, 'src', 'bridge', 'bridge.ts'),
+    },
     bundle: true,
     outdir: outdir,
     format: 'iife',

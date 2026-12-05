@@ -1,6 +1,6 @@
 /**
- * Vite & Astro Dev Server Proxy Middleware for GitHub OAuth Device Flow.
- * Proxies `/api/md-comments/auth/*` requests to GitHub to bypass browser CORS in development.
+ * @deprecated Under Absolute Zero-Proxy Architecture, proxy route handlers are deprecated.
+ * In-browser authentication for embedded JavaScript is handled exclusively by the Markdown Comments Extension Bridge.
  */
 
 import type { IncomingMessage, ServerResponse } from 'http';

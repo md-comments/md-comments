@@ -6,6 +6,7 @@
 import { getBrowserNamespace } from './browserApi';
 import { backgroundTelemetry } from './telemetry/otelBackground';
 import type { TelemetryRecord } from '../../shared/telemetry';
+import { getStoredTokens, saveOAuthTokens } from './githubAuth';
 
 const DEFAULT_CLIENT_ID = 'Iv23li9t461keXDcVS0T';
 
@@ -22,6 +23,7 @@ interface ExtensionMessage {
   clientId?: string;
   deviceCode?: string;
   refreshToken?: string;
+  scope?: string;
   payload?: Record<string, unknown>;
   enabled?: boolean;
 }
@@ -56,9 +58,22 @@ runtime?.onMessage.addListener(
       return true;
     }
 
+    if (message.type === 'GET_SESSION_TOKEN') {
+      console.log('[background.js] Received GET_SESSION_TOKEN message');
+      handleGetSessionToken(message.clientId || DEFAULT_CLIENT_ID)
+        .then((res) => {
+          sendResponse({ success: true, ...res });
+        })
+        .catch((err) => {
+          console.error('[background.js] GET_SESSION_TOKEN error:', err);
+          sendResponse({ success: false, error: String(err?.message || err) });
+        });
+      return true; // Keep channel open for async response
+    }
+
     if (message.type === 'START_DEVICE_FLOW') {
       console.log('[background.js] Received START_DEVICE_FLOW message');
-      handleDeviceFlow(message.clientId || DEFAULT_CLIENT_ID)
+      handleDeviceFlow(message.clientId || DEFAULT_CLIENT_ID, message.scope)
         .then((res) => {
           console.log('[background.js] Device flow started successfully:', res);
           sendResponse({ success: true, ...res });
@@ -107,11 +122,40 @@ interface DeviceCodeResponse {
   device_code: string;
   user_code: string;
   verification_uri: string;
+  verification_uri_complete?: string;
   expires_in: number;
   interval: number;
 }
 
-async function handleDeviceFlow(clientId: string) {
+async function handleGetSessionToken(clientId: string) {
+  const tokens = await getStoredTokens();
+  if (tokens.oauthToken) {
+    const isExpiringSoon = tokens.tokenExpiresAt && Date.now() >= tokens.tokenExpiresAt - 300000;
+    if (isExpiringSoon && tokens.refreshToken) {
+      try {
+        const refreshRes = (await refreshDeviceToken(clientId, tokens.refreshToken)) as Record<
+          string,
+          unknown
+        >;
+        if (refreshRes && typeof refreshRes.access_token === 'string') {
+          await saveOAuthTokens({
+            accessToken: refreshRes.access_token,
+            refreshToken: refreshRes.refresh_token as string | undefined,
+            expiresIn: refreshRes.expires_in as number | undefined,
+            refreshTokenExpiresIn: refreshRes.refresh_token_expires_in as number | undefined,
+          });
+          return { token: refreshRes.access_token };
+        }
+      } catch (e) {
+        console.warn('[background.js] Token refresh error:', e);
+      }
+    }
+    return { token: tokens.oauthToken };
+  }
+  return { token: tokens.fallbackToken || null };
+}
+
+async function handleDeviceFlow(clientId: string, scope?: string) {
   console.log('[background.js] Requesting device code for client:', clientId);
   const deviceRes = await fetch('https://github.com/login/device/code', {
     method: 'POST',
@@ -119,7 +163,10 @@ async function handleDeviceFlow(clientId: string) {
       Accept: 'application/json',
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ client_id: clientId }),
+    body: JSON.stringify({
+      client_id: clientId,
+      scope: scope || 'public_repo read:user',
+    }),
   });
 
   if (!deviceRes.ok) {
@@ -136,7 +183,9 @@ async function handleDeviceFlow(clientId: string) {
     deviceCode: deviceData.device_code,
     userCode: deviceData.user_code,
     verificationUri: deviceData.verification_uri,
+    verificationUriComplete: deviceData.verification_uri_complete,
     interval: deviceData.interval || 5,
+    expiresIn: deviceData.expires_in || 900,
   };
 }
 

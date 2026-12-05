@@ -457,13 +457,156 @@
   }
 
   // ==========================================
-  // Auth Modal (No auto popup, user-driven)
+  // ==========================================
+  // Zero-Proxy Extension Auth Bridge Client
+  // ==========================================
+  const DEFAULT_EXTENSION_ID = 'mjlhdjonjfcedkbpajkfeidfebefhkpp';
+
+  class ExtensionBridgeClient {
+    constructor(clientOptions = {}) {
+      this.extensionId = clientOptions.extensionId || DEFAULT_EXTENSION_ID;
+      this.iframe = null;
+      this.isReady = false;
+      this.pendingRequests = new Map();
+      this.messageListener = null;
+    }
+
+    ensureIframe() {
+      if (this.iframe) return;
+      if (typeof document === 'undefined') return;
+
+      this.iframe = document.createElement('iframe');
+      this.iframe.id = 'md-comments-extension-bridge';
+      this.iframe.src = `chrome-extension://${this.extensionId}/bridge.html`;
+      this.iframe.style.position = 'fixed';
+      this.iframe.style.width = '0';
+      this.iframe.style.height = '0';
+      this.iframe.style.top = '-9999px';
+      this.iframe.style.left = '-9999px';
+      this.iframe.style.border = 'none';
+      this.iframe.style.opacity = '0';
+      this.iframe.style.pointerEvents = 'none';
+      this.iframe.setAttribute('aria-hidden', 'true');
+      this.iframe.tabIndex = -1;
+
+      this.messageListener = (event) => {
+        const data = event.data;
+        if (!data || typeof data !== 'object') return;
+        if (data.target !== 'MD_COMMENTS_EMBED_RUNTIME') return;
+
+        if (data.action === 'BRIDGE_READY') {
+          this.isReady = true;
+          return;
+        }
+
+        if (data.requestId && this.pendingRequests.has(data.requestId)) {
+          const { resolve, reject } = this.pendingRequests.get(data.requestId);
+          this.pendingRequests.delete(data.requestId);
+          if (data.success) {
+            resolve(data);
+          } else {
+            reject(new Error(data.error || 'Extension bridge request failed'));
+          }
+        }
+      };
+
+      window.addEventListener('message', this.messageListener);
+      document.body.appendChild(this.iframe);
+    }
+
+    async checkAvailability(timeoutMs = 500) {
+      if (this.isReady) return true;
+      this.ensureIframe();
+
+      return new Promise((resolve) => {
+        const timer = setTimeout(() => {
+          resolve(false);
+        }, timeoutMs);
+
+        this.sendRequest('PING', {}, timeoutMs)
+          .then(() => {
+            clearTimeout(timer);
+            this.isReady = true;
+            resolve(true);
+          })
+          .catch(() => {
+            clearTimeout(timer);
+            resolve(false);
+          });
+      });
+    }
+
+    sendRequest(action, payload = {}, timeoutMs = 15000) {
+      this.ensureIframe();
+      const requestId = `req_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`;
+
+      return new Promise((resolve, reject) => {
+        const timer = setTimeout(() => {
+          this.pendingRequests.delete(requestId);
+          reject(new Error(`Bridge request for '${action}' timed out after ${timeoutMs}ms`));
+        }, timeoutMs);
+
+        this.pendingRequests.set(requestId, {
+          resolve: (data) => {
+            clearTimeout(timer);
+            resolve(data);
+          },
+          reject: (err) => {
+            clearTimeout(timer);
+            reject(err);
+          },
+        });
+
+        const message = {
+          target: 'MD_COMMENTS_EXTENSION_BRIDGE',
+          requestId,
+          action,
+          payload,
+        };
+
+        try {
+          if (this.iframe && this.iframe.contentWindow) {
+            this.iframe.contentWindow.postMessage(message, '*');
+          } else {
+            const onIframeLoad = () => {
+              this.iframe?.contentWindow?.postMessage(message, '*');
+              this.iframe?.removeEventListener('load', onIframeLoad);
+            };
+            this.iframe?.addEventListener('load', onIframeLoad);
+          }
+        } catch (err) {
+          clearTimeout(timer);
+          this.pendingRequests.delete(requestId);
+          reject(err);
+        }
+      });
+    }
+
+    destroy() {
+      if (this.messageListener) {
+        window.removeEventListener('message', this.messageListener);
+        this.messageListener = null;
+      }
+      if (this.iframe) {
+        this.iframe.remove();
+        this.iframe = null;
+      }
+      this.isReady = false;
+      this.pendingRequests.clear();
+    }
+  }
+
+  // ==========================================
+  // Auth Modal (Zero-Proxy Architecture)
   // ==========================================
   class AuthModal {
     constructor(app) {
       this.app = app;
       this.modalEl = null;
       this.isPolling = false;
+      this.bridgeClient = new ExtensionBridgeClient({
+        extensionId: (options && options.extensionId) || DEFAULT_EXTENSION_ID,
+      });
     }
 
     show(onSuccess) {
@@ -479,27 +622,14 @@
               <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
                 <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
               </svg>
-              <span>Sign in with GitHub</span>
+              <span class="md-comments-modal-title-text">Sign in with GitHub</span>
             </div>
             <button class="md-comments-modal-close modal-close-btn" aria-label="Close">&times;</button>
           </div>
           <div class="md-comments-auth-panel">
-            <p class="md-comments-modal-desc" style="font-size: 13px; line-height: 1.5; margin-bottom: 10px;">
-              Comments on this demo are <strong>public to view</strong>. To add or reply to comments, authenticate using GitHub Device Flow:
-            </p>
-            <div style="font-size: 12px; background: rgba(59, 130, 246, 0.1); border: 1px solid rgba(59, 130, 246, 0.3); border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; color: var(--text-color, #e2e8f0); line-height: 1.4;">
-              🔑 <strong>Need write access?</strong> Submitting comments requires collaborator access. <a href="https://github.com/md-comments/demo-access/issues/new?template=request-demo-access.md" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; text-decoration: underline; font-weight: 600;">Request 1-click access</a> to automatically join the <strong>@md-comments/demo-commenters</strong> team.
-            </div>
-            <div class="md-comments-code-container">
-              <span class="md-comments-code-label">One-Time Activation Code</span>
-              <div class="md-comments-user-code" style="display: none;">------</div>
-            </div>
-            <button class="md-comments-btn-primary md-comments-btn-verify" style="width: 100%; justify-content: center; padding: 10px 16px; font-size: 13px; font-weight: 600;" disabled>
-              Open GitHub Activation
-            </button>
-            <div class="md-comments-auth-status">
+            <div class="md-comments-auth-status" style="margin-top: 10px;">
               <div class="md-comments-spinner"></div>
-              <span class="md-comments-status-text">Requesting device authorization code...</span>
+              <span class="md-comments-status-text">Connecting to Markdown Comments extension...</span>
             </div>
           </div>
         </div>
@@ -520,114 +650,138 @@
         if (e.target === this.modalEl) close();
       };
 
-      this.startDeviceFlow(onSuccess, close);
+      this.initializeAuth(onSuccess, close);
     }
 
-    async startDeviceFlow(onSuccess, close) {
-      const codeEl = this.modalEl.querySelector('.md-comments-user-code');
-      const verifyBtn = this.modalEl.querySelector('.md-comments-btn-verify');
-      const statusText = this.modalEl.querySelector('.md-comments-status-text');
-      const spinner = this.modalEl.querySelector('.md-comments-spinner');
-
+    async initializeAuth(onSuccess, close) {
+      const panel = this.modalEl.querySelector('.md-comments-auth-panel');
+      const titleText = this.modalEl.querySelector('.md-comments-modal-title-text');
       const clientId = options.clientId || DEFAULT_CLIENT_ID;
 
-      const candidates = [];
-      if (options.authProxyUrl) {
-        const base = options.authProxyUrl.replace(/\/+$/, '');
-        candidates.push({
-          codeUrl: `${base}/device-code`,
-          pollUrl: `${base}/access-token`,
-        });
+      // Check if browser extension bridge is available (500ms timeout)
+      const hasExtension = await this.bridgeClient.checkAvailability(500);
+
+      if (!hasExtension) {
+        // Scenario B: Extension NOT Installed -> Fallback UI (Zero Proxies)
+        if (titleText) titleText.textContent = 'Post a Comment';
+
+        const repo = options.repo || 'md-comments/md-comments';
+        const discussionUrl = `https://github.com/${repo}`;
+
+        panel.innerHTML = `
+          <p class="md-comments-modal-desc" style="font-size: 13px; line-height: 1.5; margin-bottom: 16px;">
+            To post comments directly from this page, install the free Markdown Comments browser extension:
+          </p>
+          <a href="https://chromewebstore.google.com/detail/markdown-comments/mjlhdjonjfcedkbpajkfeidfebefhkpp" target="_blank" rel="noopener noreferrer" class="md-comments-btn-primary" style="display: flex; width: 100%; justify-content: center; align-items: center; gap: 8px; padding: 10px 16px; font-size: 13px; font-weight: 600; text-decoration: none; box-sizing: border-box; margin-bottom: 16px;">
+            <span>🧩</span> Add to Chrome / Edge / Safari (Free)
+          </a>
+          <div style="display: flex; align-items: center; margin: 16px 0; color: #64748b; font-size: 12px;">
+            <div style="flex: 1; height: 1px; background: rgba(255,255,255,0.1);"></div>
+            <span style="padding: 0 10px; font-weight: 500;">OR</span>
+            <div style="flex: 1; height: 1px; background: rgba(255,255,255,0.1);"></div>
+          </div>
+          <div style="font-size: 13px; margin-bottom: 10px; color: var(--text-color, #e2e8f0);">
+            💬 Comment directly on GitHub:
+          </div>
+          <a href="${discussionUrl}" target="_blank" rel="noopener noreferrer" class="md-comments-btn-secondary" style="display: flex; width: 100%; justify-content: center; align-items: center; gap: 8px; padding: 10px 16px; font-size: 13px; font-weight: 600; text-decoration: none; box-sizing: border-box; border: 1px solid rgba(255,255,255,0.2); border-radius: 6px; color: inherit;">
+            Open Discussion on GitHub ↗
+          </a>
+        `;
+        return;
       }
 
-      // Local dev proxy endpoints (provided when running via `pnpm dev:website` / `scripts/serve-website.js`)
-      if (typeof window !== 'undefined') {
-        const origin = window.location.origin;
-        const pathParts = window.location.pathname.split('/').filter(Boolean);
-        const basePath = pathParts.length > 0 ? `/${pathParts[0]}` : '';
+      // Scenario A: Extension IS Installed -> Reuse session or start Extension Device Flow
+      try {
+        const sessionRes = await this.bridgeClient
+          .sendRequest('GET_SESSION_TOKEN', { clientId }, 3000)
+          .catch(() => null);
 
-        candidates.push(
-          {
-            codeUrl: '/api/md-comments/auth/device-code',
-            pollUrl: '/api/md-comments/auth/access-token',
-          },
-          {
-            codeUrl: `${basePath}/api/md-comments/auth/device-code`,
-            pollUrl: `${basePath}/api/md-comments/auth/access-token`,
-          },
-          {
-            codeUrl: `${origin}/api/md-comments/auth/device-code`,
-            pollUrl: `${origin}/api/md-comments/auth/access-token`,
-          },
-          {
-            codeUrl: `${origin}${basePath}/api/md-comments/auth/device-code`,
-            pollUrl: `${origin}${basePath}/api/md-comments/auth/access-token`,
-          }
-        );
+        if (sessionRes && sessionRes.token) {
+          localStorage.setItem(TOKEN_KEY, sessionRes.token);
+          const statusText = panel.querySelector('.md-comments-status-text');
+          if (statusText)
+            statusText.textContent = 'Authenticated via extension session! Loading profile...';
+          const viewer = await fetchGitHubViewer(sessionRes.token);
+          close();
+          if (onSuccess) onSuccess(viewer);
+          return;
+        }
+      } catch {
+        // Proceed to device flow
       }
 
-      // Hosted first-party Vercel OAuth proxy endpoint
-      candidates.push({
-        codeUrl: 'https://md-comments-oauth.vercel.app/api/device/code',
-        pollUrl: 'https://md-comments-oauth.vercel.app/api/device/token',
-      });
+      this.startExtensionDeviceFlow(onSuccess, close);
+    }
+
+    async startExtensionDeviceFlow(onSuccess, close) {
+      const panel = this.modalEl.querySelector('.md-comments-auth-panel');
+      const clientId = options.clientId || DEFAULT_CLIENT_ID;
+
+      panel.innerHTML = `
+        <p class="md-comments-modal-desc" style="font-size: 13px; line-height: 1.5; margin-bottom: 10px;">
+          Authenticate with GitHub to post comments.
+        </p>
+        <div style="font-size: 12px; background: rgba(16, 185, 129, 0.1); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 6px; padding: 8px 12px; margin-bottom: 14px; color: #10b981; line-height: 1.4; display: flex; align-items: center; gap: 6px;">
+          <span>🔒</span> <strong>Connected via Markdown Comments Extension (Zero Proxy)</strong>
+        </div>
+        <div class="md-comments-code-container">
+          <span class="md-comments-code-label">One-Time Activation Code</span>
+          <div class="md-comments-user-code" style="display: none;">------</div>
+        </div>
+        <button class="md-comments-btn-primary md-comments-btn-verify" style="width: 100%; justify-content: center; padding: 10px 16px; font-size: 13px; font-weight: 600;" disabled>
+          Open GitHub Activation
+        </button>
+        <div class="md-comments-auth-status" style="margin-top: 14px;">
+          <div class="md-comments-spinner"></div>
+          <span class="md-comments-status-text">Requesting device authorization code...</span>
+        </div>
+      `;
+
+      const codeEl = panel.querySelector('.md-comments-user-code');
+      const verifyBtn = panel.querySelector('.md-comments-btn-verify');
+      const statusText = panel.querySelector('.md-comments-status-text');
+      const spinner = panel.querySelector('.md-comments-spinner');
 
       let deviceData = null;
-      let pollUrl = '';
-
-      for (const ep of candidates) {
-        try {
-          const res = await fetch(ep.codeUrl, {
-            method: 'POST',
-            headers: {
-              Accept: 'application/json',
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({
-              client_id: clientId,
-              scope: this.oauthScope || 'public_repo read:user',
-            }),
-          });
-          if (res.ok) {
-            const data = await res.json();
-            if (data.device_code && data.user_code) {
-              deviceData = data;
-              pollUrl = ep.pollUrl;
-              break;
-            }
-          }
-        } catch {
-          // Fall through
+      try {
+        const res = await this.bridgeClient.sendRequest('START_DEVICE_FLOW', {
+          clientId,
+          scope: this.oauthScope || 'public_repo read:user',
+        });
+        if (res && res.deviceCode && res.userCode) {
+          deviceData = res;
         }
+      } catch (err) {
+        console.warn('[md-comments] Extension device flow request failed:', err);
       }
 
       if (!deviceData) {
         statusText.textContent =
-          'Failed to obtain device code. CORS/Proxy required for in-browser GitHub OAuth.';
+          'Markdown Comments extension required to authenticate and submit comments directly from this page.';
         if (spinner) spinner.style.display = 'none';
         return;
       }
 
       codeEl.style.display = 'block';
-      codeEl.textContent = deviceData.user_code;
+      codeEl.textContent = deviceData.userCode;
       verifyBtn.disabled = false;
 
       // Auto-copy to clipboard
-      if (navigator.clipboard && deviceData.user_code) {
-        navigator.clipboard.writeText(deviceData.user_code).catch(() => {});
+      if (navigator.clipboard && deviceData.userCode) {
+        navigator.clipboard.writeText(deviceData.userCode).catch(() => {});
       }
 
       statusText.textContent = 'Code copied! Click "Open GitHub Activation" to authorize:';
 
       const verifyUrl =
-        deviceData.verification_uri_complete ||
-        (deviceData.verification_uri
-          ? `${deviceData.verification_uri}?user_code=${encodeURIComponent(deviceData.user_code)}`
+        deviceData.verificationUriComplete ||
+        (deviceData.verificationUri
+          ? `${deviceData.verificationUri}?user_code=${encodeURIComponent(deviceData.userCode)}`
           : 'https://github.com/login/device');
 
       verifyBtn.onclick = () => {
-        if (navigator.clipboard && deviceData.user_code) {
-          navigator.clipboard.writeText(deviceData.user_code).catch(() => {});
+        if (navigator.clipboard && deviceData.userCode) {
+          navigator.clipboard.writeText(deviceData.userCode).catch(() => {});
         }
         window.open(verifyUrl, '_blank', 'noopener,noreferrer');
       };
@@ -635,7 +789,7 @@
       this.isPolling = true;
       let interval = Math.max(deviceData.interval || 5, 5) * 1000;
       const startTime = Date.now();
-      const expiresIn = (deviceData.expires_in || 900) * 1000;
+      const expiresIn = (deviceData.expiresIn || 900) * 1000;
 
       const poll = async () => {
         if (!this.isPolling) return;
@@ -646,21 +800,17 @@
         }
 
         try {
-          const tokenRes = await fetch(pollUrl, {
-            method: 'POST',
-            headers: {
-              Accept: 'application/json',
-              'Content-Type': 'application/json',
+          const tokenRes = await this.bridgeClient.sendRequest(
+            'CHECK_DEVICE_TOKEN',
+            {
+              clientId,
+              deviceCode: deviceData.deviceCode,
             },
-            body: JSON.stringify({
-              client_id: clientId,
-              device_code: deviceData.device_code,
-              grant_type: 'urn:ietf:params:oauth:grant-type:device_code',
-            }),
-          });
+            interval + 5000
+          );
 
-          if (tokenRes.ok) {
-            const tokenData = await tokenRes.json();
+          if (tokenRes && tokenRes.data) {
+            const tokenData = tokenRes.data;
             if (tokenData.access_token) {
               this.isPolling = false;
               localStorage.setItem(TOKEN_KEY, tokenData.access_token);
@@ -2560,6 +2710,12 @@
         await this.commitCommentsToGit('delete reply');
       }
     }
+  }
+
+  // Expose bridge and modal for external scripting and testing
+  if (typeof window !== 'undefined') {
+    window.ExtensionBridgeClient = ExtensionBridgeClient;
+    window.AuthModal = AuthModal;
   }
 
   // Mount when DOM is ready
