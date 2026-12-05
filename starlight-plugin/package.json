@@ -3,6 +3,14 @@
   "version": "1.4.9",
   "description": "Astro integration and Starlight plugin for Markdown Comments: AI-orchestrated docs, human-orchestrated comments on rendered views with zero extensions.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/md-comments/md-comments.git",
+    "directory": "starlight-plugin"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",

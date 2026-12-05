@@ -1,8 +1,16 @@
 {
   "name": "@md-comments/shared",
   "version": "1.4.9",
-  "private": true,
+  "private": false,
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/md-comments/md-comments.git",
+    "directory": "shared"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "scripts": {

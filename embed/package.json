@@ -3,6 +3,11 @@
   "version": "1.4.9",
   "description": "Standalone, zero-dependency embed runtime for Markdown Comments on any HTML document or static site",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/md-comments/md-comments.git",
+    "directory": "embed"
+  },
   "publishConfig": {
     "access": "public"
   },
