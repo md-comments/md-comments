@@ -35,7 +35,7 @@
     "lint": "eslint . --max-warnings=0",
     "format:check": "prettier --check \"**/*.{ts,js,json,css,md}\"",
     "format": "prettier --write \"**/*.{ts,js,json,css,md}\"",
-    "typecheck": "pnpm quality:build && pnpm build:shared && pnpm build:starlight && pnpm --recursive run typecheck && tsc --noEmit -p tsconfig.tests.json",
+    "typecheck": "pnpm quality:build && pnpm build:shared && pnpm build:embed && pnpm build:starlight && pnpm --recursive run typecheck && tsc --noEmit -p tsconfig.tests.json",
     "test": "pnpm quality:build && vitest run",
     "test:watch": "pnpm quality:build && vitest",
     "test:coverage": "pnpm quality:build && vitest run --coverage",
