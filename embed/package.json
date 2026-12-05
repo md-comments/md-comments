@@ -1,6 +1,6 @@
 {
   "name": "@md-comments/embed",
-  "version": "1.4.8",
+  "version": "1.4.9",
   "description": "Standalone, zero-dependency embed runtime for Markdown Comments on any HTML document or static site",
   "license": "MIT",
   "publishConfig": {

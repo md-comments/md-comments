@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.9] - 2026-12-05
+
+### Added
+
+- **Zero-Proxy Extension Authentication Bridge (`INV-ABSOLUTE-ZERO-PROXY`)**: Added a sandboxed `web_accessible_resources` iframe bridge in the Chrome/Safari extension to execute GitHub OAuth Device Flow directly for embedded runtimes (`@md-comments/embed`) and Starlight sites without any proxy servers or relays.
+- **Embed Workspace Package (`@md-comments/embed`)**: Integrated `@md-comments/embed` as a workspace package with unified build outputs, runtime parity, and automated marketplace/npm publishing configuration.
+
+### Fixed
+
+- **VS Code `markdown-it` Security Update**: Updated `markdown-it` in `vscode-extension` to `^15.0.3` to resolve `GHSA-gfr2-rv44-r23c`.
+- **Extension README Privacy Links**: Resolved broken privacy policy links in extension README files.
+- **VS Code Electron E2E Selectors**: Harmonized VS Code Electron test selectors and CI runner alignment.
+
 ## [1.4.8] - 2026-09-27
 
 ### Fixed
